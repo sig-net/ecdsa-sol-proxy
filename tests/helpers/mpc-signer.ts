@@ -1,4 +1,4 @@
-import { contracts, constants, chainAdapters } from "signet.js";
+import { contracts, constants, chainAdapters } from "@sig-net/signet.js";
 import { PublicKey } from "@solana/web3.js";
 import { createPublicClient, createWalletClient, http, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
@@ -52,7 +52,7 @@ export async function signMessageMpc(
   const innerHash = computeInnerHash(programId, nonce, remainingAccountKeys, indexedInstructions);
   const { hashToSign } = await evmAdapter.prepareMessageForSigning({ raw: innerHash });
 
-  const signArgs = { payload: hashToSign, path, key_version: 1 };
+  const signArgs = { payload: hashToSign, path, key_version: 2 };
   const { txHash, requestId } = await contract.createSignatureRequest(signArgs);
   const receipt = await publicClient.waitForTransactionReceipt({ hash: txHash });
 
@@ -105,7 +105,7 @@ export async function signMessageMpcSimple(
   const { hashToSign } = await evmAdapter.prepareMessageForSigning({ raw: innerHash });
 
   const rsv = await contract.sign(
-    { payload: hashToSign, path, key_version: 1 },
+    { payload: hashToSign, path, key_version: 2 },
     { sign: {}, retry: { delay: 5_000, retryCount: 12 } }
   );
 

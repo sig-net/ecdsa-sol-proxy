@@ -21,6 +21,7 @@
     "@solana/web3.js": "^1.98.4"
   },
   "devDependencies": {
+    "@sig-net/signet.js": "^0.7.0",
     "@solana/spl-token": "^0.4.14",
     "@types/bn.js": "^5.2.0",
     "@types/chai": "^5.2.3",
@@ -32,7 +33,6 @@
     "knip": "^5.86.0",
     "mocha": "^11.7.5",
     "prettier": "^3.8.1",
-    "signet.js": "^0.4.0",
     "ts-mocha": "^11.1.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.57.0",
