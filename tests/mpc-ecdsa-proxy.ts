@@ -5,6 +5,7 @@ import type { EcdsaProxy } from "../target/types/ecdsa_proxy";
 import { expect } from "chai";
 import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 import { hexToBytes, type Hex } from "viem";
+import { constants } from "@sig-net/signet.js";
 import {
   type Account,
   createAssociatedTokenAccountInstruction,
@@ -50,7 +51,12 @@ describe("mpc-ecdsa-proxy", () => {
     anchor.setProvider(provider);
 
     program = anchor.workspace.ecdsaProxy as Program<EcdsaProxy>;
-    const { address } = await evmAdapter.deriveAddressAndPublicKey(predecessor, MPC_PATH, 1);
+    const { address } = await evmAdapter.deriveAddressAndPublicKey(
+      predecessor,
+      MPC_PATH,
+      2,
+      constants.KEY_PURPOSES.PLAIN
+    );
     ethAddress = hexToBytes(address as Hex);
     [walletPDA] = PublicKey.findProgramAddressSync(
       [WALLET_SEED, WALLET_PREFIX, ethAddress],

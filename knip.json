@@ -3,8 +3,7 @@
   "entry": ["tests/**/*.ts"],
   "project": ["tests/**/*.ts"],
   "ignoreDependencies": [
-    "@types/bn.js",
-    "signet.js"
+    "@types/bn.js"
   ],
   "ignoreBinaries": [
     "anchor"
